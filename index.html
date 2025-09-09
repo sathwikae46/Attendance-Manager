@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Advanced Attendance Manager</title>
+  <link rel="stylesheet" href="styles.css"/>
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.25/jspdf.plugin.autotable.min.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="material-icons">school</span>
+      <span>Attendance</span>
+    </div>
+    <ul>
+      <li data-section="dashboard" class="sidebar-item active"><span class="material-icons">dashboard</span> Dashboard</li>
+      <li data-section="calendar" class="sidebar-item"><span class="material-icons">calendar_month</span> Calendar</li>
+      <li data-section="analytics" class="sidebar-item"><span class="material-icons">query_stats</span> Analytics</li>
+      <li data-section="notifications" class="sidebar-item"><span class="material-icons">notifications</span> Notifications</li>
+      <li data-section="settings" class="sidebar-item"><span class="material-icons">settings</span> Settings</li>
+    </ul>
+    <div class="sidebar-footer">
+      <button id="toggle-dark" title="Toggle Dark Mode"><span class="material-icons">dark_mode</span></button>
+    </div>
+  </aside>
+  <main class="main-content">
+    <section id="login-page" class="page active">
+      <div class="login-container">
+        <div class="login-wrapper">
+          <div class="login-header">
+            <div class="logo"><span class="material-icons">fact_check</span></div>
+            <h1>Attendance Manager</h1>
+            <p>Easy, Fast, and Insightful Attendance for Schools</p>
+          </div>
+          <div class="login-card">
+            <div class="tabs">
+              <div class="tab-list">
+                <button class="tab-trigger active" data-tab="student">Student</button>
+                <button class="tab-trigger" data-tab="teacher">Teacher</button>
+              </div>
+              <div id="student-tab" class="tab-content active">
+                <form id="student-form">
+                  <div class="form-group">
+                    <label for="student-id">Student ID</label>
+                    <input id="student-id" name="student-id" placeholder="Enter Student ID"/>
+                  </div>
+                  <button class="login-btn student-btn" type="submit">Login as Student</button>
+                </form>
+              </div>
+              <div id="teacher-tab" class="tab-content">
+                <form id="teacher-form">
+                  <div class="form-group">
+                    <label for="teacher-password">Teacher Password</label>
+                    <input id="teacher-password" type="password" required placeholder="Enter password"/>
+                  </div>
+                  <button class="login-btn teacher-btn" type="submit">Login as Teacher</button>
+                </form>
+              </div>
+            </div>
+            <div class="demo-text">Demo IDs: 231FA04001</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="student-dashboard" class="page">
+      <div class="dashboard-header">
+        <div class="header-content">
+          <div class="header-left">
+            <div class="header-info">
+              <h1 id="welcome-text"></h1>
+              <p id="student-section"></p>
+            </div>
+          </div>
+          <div class="header-right">
+            <button class="logout-btn" onclick="logout()"><span class="material-icons">logout</span>Logout</button>
+          </div>
+        </div>
+      </div>
+      <div class="student-content">
+        <div class="student-info">
+          <div>ID: <span id="student-id-display"></span></div>
+          <div>Name: <span id="info-student-name"></span></div>
+        </div>
+        <div class="student-stats-grid">
+          <div class="stat-card">Attendance Rate: <span id="attendance-rate"></span></div>
+          <div class="stat-card">Days Present: <span id="days-present"></span></div>
+          <div class="stat-card">Days Absent: <span id="days-absent"></span></div>
+          <div class="stat-card">Total Days: <span id="total-days"></span></div>
+        </div>
+        <h2>Recent Attendance</h2>
+        <div id="recent-attendance"></div>
+        <button id="export-btn" class="export-btn">Export CSV</button>
+      </div>
+    </section>
+    <section id="teacher-dashboard" class="page">
+      <div class="dashboard-header">
+        <div class="header-content">
+          <div class="header-left">
+            <div class="header-info">
+              <h1>Teacher Dashboard</h1>
+            </div>
+          </div>
+          <div class="header-right">
+            <button class="logout-btn" onclick="logout()"><span class="material-icons">logout</span>Logout</button>
+          </div>
+        </div>
+      </div>
+      <div class="teacher-content">
+        <div class="teacher-controls">
+          <select id="section-dropdown"></select>
+          <div>
+            <button id="export-section-csv-btn" class="export-btn">Export Today's CSV</button>
+            <button id="export-section-pdf-btn" class="export-btn">Export Today's PDF</button>
+          </div>
+        </div>
+        <div id="teacher-attendance-summary"></div>
+        <ul id="student-list"></ul>
+        <button id="notify-all-btn" class="notify-btn">Notify All Students</button>
+      </div>
+    </section>
+
+    <section id="calendar" class="page">
+      <div class="calendar-section">
+        <h2>This Month's Attendance</h2>
+        <div id="calendar-grid"></div>
+      </div>
+    </section>
+
+    <section id="analytics" class="page">
+      <div class="analytics-section">
+        <h2>Attendance Analytics</h2>
+        <canvas id="trendChart" width="400" height="180"></canvas>
+      </div>
+    </section>
+
+    <section id="notifications" class="page">
+      <div class="notifications-section">
+        <h2>Notifications</h2>
+        <ul id="notification-list"></ul>
+      </div>
+    </section>
+
+    <section id="settings" class="page">
+      <div class="settings-section">
+        <h2>Settings</h2>
+        <div class="settings-control">
+          <label class="toggle-switch">
+            <input id="dark-mode-toggle" type="checkbox"/>
+            <span class="slider round"></span>
+          </label>
+          <span>Dark Mode</span>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

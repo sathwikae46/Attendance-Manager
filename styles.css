@@ -1,0 +1,313 @@
+/* Reset and Base Styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #f9fafb;
+  color: #222;
+  min-height: 100vh;
+  display: flex;
+}
+
+/* Sidebar Styles */
+.sidebar {
+  width: 220px;
+  background: #2563eb;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  z-index: 20;
+}
+.sidebar-header {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.2rem 1.2rem 1rem 1.2rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  cursor: pointer;
+  padding: 0.85rem 1.5rem;
+  font-size: 1.05rem;
+  border: none;
+  background: none;
+  color: #c7d6fa;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar-item.active, .sidebar-item:hover {
+  background: #1d4ed8;
+  color: #fff;
+}
+.sidebar-footer {
+  padding: 1rem 1.5rem;
+}
+#toggle-dark {
+  background: #162247;
+  border: none;
+  color: #c7d6fa;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  cursor: pointer;
+}
+
+/* Main Content */
+.main-content {
+  margin-left: 220px;
+  width: calc(100vw - 220px);
+  min-height: 100vh;
+  background: #f9fafb;
+  transition: background 0.4s;
+}
+.page { display: none; padding: 2rem; min-height: 90vh; }
+.page.active { display: block; }
+
+/* Login Styles */
+.login-container {
+  min-height: 100vh; background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+  display: flex; align-items: center; justify-content: center; padding: 1rem;
+}
+.login-wrapper {
+  width: 100%; max-width: 28rem;
+}
+.login-header { text-align: center; margin-bottom: 2rem; }
+.logo {
+  width: 4rem; height: 4rem; background: #2563eb;
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem; color: white; font-size: 2rem;
+}
+.login-header h1 { font-size: 2rem; font-weight: bold; color: #111827; margin-bottom: 0.5rem; }
+.login-header p { color: #6b7280; margin-bottom: .5rem; }
+.login-card { background: white; border-radius: 0.5rem; box-shadow:0 10px 15px -3px rgba(0, 0, 0, 0.08); padding: 1.5rem; }
+.tabs { }
+.tab-list { display: flex; }
+.tab-trigger {
+  flex: 1;
+  padding: 0.6rem;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 0.25rem 0.25rem 0 0;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #6b7280;
+  transition: background 0.15s;
+}
+.tab-trigger.active {
+  background: #2563eb;
+  color: #fff;
+}
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+.form-group { margin-bottom: 1rem; }
+.form-group label { display: block; font-size: 0.9rem; font-weight: 500; color: #374151; margin-bottom: 0.4rem; }
+.form-group input {
+  width: 100%; padding: 0.8rem; border: 1px solid #d1d5db;
+  border-radius: 0.375rem; font-size: 0.95rem; transition: border-color 0.2s;
+}
+.form-group input:focus {
+  outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.09);
+}
+.login-btn {
+  width: 100%; padding: 0.85rem; border: none; border-radius: 0.375rem;
+  font-weight: 500; cursor: pointer; transition: background-color 0.17s; margin-bottom: 0.6rem;
+  font-size: 1.07rem;
+}
+.teacher-btn { background-color: #2563eb; color: #fff; }
+.teacher-btn:hover { background-color: #1d4ed8; }
+.student-btn { background-color: #7c3aed; color: #fff; }
+.student-btn:hover { background-color: #6d28d9; }
+.demo-text { font-size: 0.76rem; color: #6b7280; text-align: center; }
+
+/* Dashboard Styles */
+.dashboard-header {
+  background: #fff; border-bottom: 1px solid #e5e7eb;
+  padding: 1.2rem 2rem 1rem 2rem; margin-bottom: 2rem;
+  border-radius: 0.35rem 0.35rem 0 0;
+}
+.header-content { display: flex; align-items: center; justify-content: space-between; }
+.header-info h1 { font-size: 1.4rem; font-weight: bold; color: #111827;}
+.logout-btn {
+  display: flex; align-items: center; gap: 0.4rem; 
+  padding: 0.6rem 1rem; border: 1px solid #d1d5db; background: white;
+  border-radius: 0.375rem; font-size: 1rem; cursor: pointer;
+  transition: background 0.13s;
+}
+.logout-btn:hover { background: #f1f5fa; }
+
+.student-content { padding: 2rem 0; }
+.student-info {
+  text-align: left;
+  font-size: 1.07rem;
+  margin-bottom: 1.5rem;
+}
+.student-stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem; margin-bottom: 1.3rem;
+}
+.stat-card {
+  background: #2553ef08; border-radius: 0.5rem; padding: 1.05rem 0.9rem;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06); font-size: 1.08rem; font-weight: 500;
+}
+
+.export-btn {
+  margin-top: 1.3rem; padding: 0.6rem 1.1rem; background: #e0e7ff;
+  border: none; border-radius: 0.31rem; cursor: pointer; color: #222;
+  font-weight: 500; font-size: 0.97rem;
+}
+.export-btn:hover { background: #c7d6fa; }
+
+.attendance-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.4rem;
+  padding: 0.7rem 1.1rem; border-radius: 0.34rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  font-size: 1rem;
+  gap: 1rem;
+}
+.attendance-item.present { background: #d4edda; }
+.attendance-item.absent { background: #f8d7da; }
+.attendance-dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; margin-right: 5px; }
+.attendance-dot.present { background: #28a745; }
+.attendance-dot.absent { background: #dc3545; }
+
+/* Calendar Grid */
+.calendar-section { margin-bottom: 2rem; }
+#calendar-grid {
+  display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px;
+  max-width: 400px; margin-top: 0.9rem;
+}
+.calendar-day {
+  padding: 10px; text-align: center; cursor: pointer;
+  border-radius: 6px; font-size: 1.01rem; font-weight: 500;
+  background: #e5e7eb; color: #222;
+  box-shadow: 0 1px 2px rgba(0,0,0,.05);
+  transition: border 0.2s;
+}
+.calendar-day.present { background-color: #c5eabd; color: #1b401b; }
+.calendar-day.absent  { background-color: #ffdad9; color: #953427; }
+.calendar-day.selected { border: 2px solid #000; }
+
+/* Analytics */
+.analytics-section {
+  padding: 1.3rem 0;
+  max-width: 600px;
+}
+
+/* Teacher Dashboard */
+.teacher-content { padding: 2rem 0; }
+.teacher-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.3rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+#section-dropdown {
+  padding: 0.6rem;
+  font-size: 1.09rem;
+  border-radius: 6px;
+  border: 1px solid #171d25;
+  background: #f3f3f5;
+}
+.teacher-summary-card {
+  display: inline-block;
+  background: #dbeafe;
+  border-radius: 0.4rem;
+  padding: 0.6rem 1rem;
+  margin: 0.4rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+.student-item {
+  padding: 12px;
+  border: 1px solid #b3b3b3;
+  border-radius: 4px;
+  margin: 9px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #ffffffba;
+}
+.student-item.present { background-color: #d4edda; }
+.student-item.absent { background-color: #f8d7da; }
+.mark-btn, .notify-btn {
+  cursor: pointer; border: none; padding: 6px 11px; border-radius: 4px; font-weight: 500;
+  margin-left: 6px; font-size: 0.92rem; transition: 0.17s;
+}
+.mark-btn.present { background-color: #28a745; color: white; }
+.mark-btn.absent  { background-color: #dc3545; color: white; }
+.mark-btn:hover, .notify-btn:hover { opacity: 0.85; }
+.notify-btn { background: #f3f3fa; color: #2563eb; border: 1px solid #2563eb; }
+
+/* Notifications */
+.notifications-section, .settings-section { max-width: 600px; }
+#notification-list { list-style: none; padding: 0;}
+.notification-item {
+  margin-bottom: 1rem; background: #e0e7ff; padding: 1rem 0.8rem; border-radius: 0.4rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.notification-date { color: #6b7280; font-size: .91rem; margin-left: 1.2rem; }
+
+/* Settings Toggle Switch */
+.settings-control {
+  display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;
+}
+.toggle-switch {
+  position: relative; display: inline-block; width: 60px; height: 34px;
+}
+.toggle-switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+  background-color: #ccc; transition: .4s;
+}
+.slider:before {
+  position: absolute; content: ""; height: 26px; width: 26px; left: 4px; bottom: 4px;
+  background-color: white; transition: .4s;
+}
+input:checked + .slider { background-color: #2196F3; }
+input:checked + .slider:before { transform: translateX(26px); }
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+/* Dark Mode */
+body.dark-mode {
+  background: #1a202c; color: #f9fafb;
+}
+body.dark-mode .sidebar { background: #171e2f; color: #c7d6fa; }
+body.dark-mode .sidebar-item, body.dark-mode .sidebar-header { color: #c7d6fa; }
+body.dark-mode .sidebar-item.active, body.dark-mode .sidebar-item:hover { background: #2563eb; color: #fff; }
+body.dark-mode .main-content { background: #181f2f; }
+body.dark-mode .dashboard-header { background: #232a43; color: #f9fafb; }
+body.dark-mode .student-item.present, body.dark-mode .attendance-item.present { background: #385858; }
+body.dark-mode .student-item.absent, body.dark-mode .attendance-item.absent { background: #533648; }
+body.dark-mode .stat-card, body.dark-mode .analytics-section, body.dark-mode .teacher-summary-card, body.dark-mode .calendar-day
+{ background: #222d3b; color: #c7d6fa; }
+body.dark-mode .calendar-day.present { background: #26793d; }
+body.dark-mode .calendar-day.absent { background: #c23c31; color: #fff;}
+body.dark-mode .login-card { background: #232a43; }
+body.dark-mode input, body.dark-mode select { background: #232a43; color: #fff; border-color: #455174; }
+body.dark-mode .logout-btn, body.dark-mode .notify-btn { background: #232a43; }
+body.dark-mode .notify-btn, body.dark-mode .teacher-btn, body.dark-mode .student-btn { color: #f9fafb; }
+
+/* Responsive */
+@media (max-width: 950px) {
+  .sidebar { width: 55px; }
+  .sidebar .sidebar-header, .sidebar .sidebar-item > span:not(.material-icons), .sidebar-footer { display: none; }
+  .main-content { margin-left: 55px; width: calc(100vw - 55px); }
+}
+@media (max-width: 600px) {
+  .main-content { padding: 0.5rem; }
+  .student-stats-grid { grid-template-columns: 1fr; }
+  #calendar-grid { grid-template-columns: repeat(3, 1fr); }
+}
